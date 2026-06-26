@@ -1,0 +1,274 @@
+{
+  "name": "chronos-ide-utility",
+  "displayName": "Chronos IDE Utility",
+  "description": "Gerencie tarefas e boards do Chronos diretamente na sua IDE, com Chronos AI integrado.",
+  "version": "1.0.1",
+  "publisher": "ChronosTasks",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Chat",
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "chronos",
+    "tasks",
+    "kanban",
+    "board",
+    "ai",
+    "productivity"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/IrvingSamuel/chronos-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/IrvingSamuel/chronos-vscode/issues"
+  },
+  "homepage": "https://chronos.com.pt",
+  "license": "MIT",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "chronos",
+          "title": "Chronos",
+          "icon": "media/chronos-icon.png"
+        }
+      ]
+    },
+    "views": {
+      "chronos": [
+        {
+          "id": "chronos.chatHistory",
+          "name": "Chronos AI",
+          "type": "tree",
+          "icon": "media/chronos-icon.png"
+        },
+        {
+          "id": "chronos.myTasks",
+          "name": "Minhas Tarefas",
+          "type": "tree"
+        },
+        {
+          "id": "chronos.boardTasks",
+          "name": "Tarefas do Board",
+          "type": "tree"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "chronos.chatHistory",
+        "contents": "Conecte-se à plataforma Chronos para conversar com a Chronos AI e gerenciar suas tarefas.\n\n[Fazer login](command:chronos.login)\n\nVocê também pode autenticar pelo terminal:\n```\nchronos auth login\n```",
+        "when": "!chronos.authenticated"
+      },
+      {
+        "view": "chronos.chatHistory",
+        "contents": "Nenhuma conversa ainda.\n\n[$(add) Novo Chat](command:chronos.newChat)",
+        "when": "chronos.authenticated"
+      },
+      {
+        "view": "chronos.myTasks",
+        "contents": "Faça login para ver suas tarefas.\n\n[Fazer login](command:chronos.login)",
+        "when": "!chronos.authenticated"
+      },
+      {
+        "view": "chronos.boardTasks",
+        "contents": "Selecione um board para visualizar suas tarefas.\n\n[$(arrow-swap) Selecionar Board](command:chronos.switchBoard)",
+        "when": "chronos.authenticated"
+      }
+    ],
+    "commands": [
+      {
+        "command": "chronos.login",
+        "title": "Login",
+        "category": "Chronos"
+      },
+      {
+        "command": "chronos.logout",
+        "title": "Logout",
+        "category": "Chronos"
+      },
+      {
+        "command": "chronos.openChat",
+        "title": "Abrir Chronos AI",
+        "category": "Chronos",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "chronos.newChat",
+        "title": "Novo Chat",
+        "category": "Chronos",
+        "icon": "$(add)"
+      },
+      {
+        "command": "chronos.openConversation",
+        "title": "Abrir Conversa",
+        "category": "Chronos"
+      },
+      {
+        "command": "chronos.renameConversation",
+        "title": "Renomear Conversa",
+        "category": "Chronos",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "chronos.deleteConversation",
+        "title": "Excluir Conversa",
+        "category": "Chronos",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "chronos.clearHistory",
+        "title": "Limpar Histórico",
+        "category": "Chronos",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "chronos.listMyTasks",
+        "title": "Minhas Tarefas",
+        "category": "Chronos"
+      },
+      {
+        "command": "chronos.createTask",
+        "title": "Criar Tarefa",
+        "category": "Chronos",
+        "icon": "$(add)"
+      },
+      {
+        "command": "chronos.switchBoard",
+        "title": "Selecionar Board",
+        "category": "Chronos",
+        "icon": "$(arrow-swap)"
+      },
+      {
+        "command": "chronos.openBoard",
+        "title": "Abrir Quadro Kanban",
+        "category": "Chronos",
+        "icon": "$(layout)"
+      },
+      {
+        "command": "chronos.viewTaskDetail",
+        "title": "Ver Detalhes da Tarefa",
+        "category": "Chronos",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "chronos.refreshTasks",
+        "title": "Atualizar",
+        "category": "Chronos",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "chronos.archiveTask",
+        "title": "Arquivar Tarefa",
+        "category": "Chronos",
+        "icon": "$(archive)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "chronos.newChat",
+          "when": "view == chronos.chatHistory && chronos.authenticated",
+          "group": "navigation@1"
+        },
+        {
+          "command": "chronos.clearHistory",
+          "when": "view == chronos.chatHistory && chronos.authenticated",
+          "group": "1_actions"
+        },
+        {
+          "command": "chronos.createTask",
+          "when": "view == chronos.myTasks",
+          "group": "navigation@1"
+        },
+        {
+          "command": "chronos.refreshTasks",
+          "when": "view == chronos.myTasks || view == chronos.boardTasks",
+          "group": "navigation@2"
+        },
+        {
+          "command": "chronos.openBoard",
+          "when": "view == chronos.boardTasks",
+          "group": "navigation@1"
+        },
+        {
+          "command": "chronos.switchBoard",
+          "when": "view == chronos.boardTasks",
+          "group": "navigation@0"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "chronos.viewTaskDetail",
+          "when": "viewItem == task",
+          "group": "inline@0"
+        },
+        {
+          "command": "chronos.archiveTask",
+          "when": "viewItem == task",
+          "group": "1_actions"
+        },
+        {
+          "command": "chronos.renameConversation",
+          "when": "viewItem == conversation",
+          "group": "inline@0"
+        },
+        {
+          "command": "chronos.deleteConversation",
+          "when": "viewItem == conversation",
+          "group": "inline@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "chronos.openConversation",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Chronos",
+      "properties": {
+        "chronos.baseUrl": {
+          "type": "string",
+          "default": "https://chronos.com.pt",
+          "description": "URL base da plataforma Chronos."
+        },
+        "chronos.activeBoardId": {
+          "type": "string",
+          "default": "",
+          "description": "ID do board ativo para visualização de tarefas."
+        },
+        "chronos.activeBoardName": {
+          "type": "string",
+          "default": "",
+          "description": "Nome do board ativo."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npx @vscode/vsce package",
+    "publish": "npx @vscode/vsce publish",
+    "publish:ovsx": "npx ovsx publish *.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.24.0"
+  }
+}

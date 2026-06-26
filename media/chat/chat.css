@@ -1,0 +1,252 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size, 13px);
+  color: var(--vscode-foreground);
+  background: var(--vscode-editor-background);
+  overflow: hidden;
+}
+
+#app {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  height: 100vh;
+  transition: grid-template-columns .18s ease;
+}
+#app.sidebar-collapsed {
+  grid-template-columns: 0 1fr;
+}
+
+/* ── Sidebar (conversation history) ──────────────────────────────────────── */
+#sidebar {
+  border-right: 1px solid var(--vscode-panel-border);
+  background: var(--vscode-sideBar-background, var(--vscode-editor-background));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+.sidebar-head {
+  padding: .7rem;
+  border-bottom: 1px solid var(--vscode-panel-border);
+  flex-shrink: 0;
+}
+button.primary {
+  width: 100%;
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border: none;
+  border-radius: 6px;
+  padding: .55rem;
+  font-size: .85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+}
+button.primary:hover { background: var(--vscode-button-hoverBackground); }
+button.primary .i { font-size: 1rem; line-height: 1; }
+
+#conversations { overflow-y: auto; flex: 1; padding: .4rem; }
+.conv {
+  padding: .5rem .6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: .15rem;
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  position: relative;
+}
+.conv:hover { background: var(--vscode-list-hoverBackground); }
+.conv.active { background: var(--vscode-list-activeSelectionBackground); color: var(--vscode-list-activeSelectionForeground); }
+.conv .conv-title { font-size: .82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.2rem; }
+.conv .conv-meta { font-size: .7rem; opacity: .6; }
+.conv .conv-del {
+  position: absolute; right: .35rem; top: .45rem;
+  background: transparent; border: none; color: inherit; cursor: pointer;
+  opacity: 0; font-size: .8rem; padding: 2px 5px; border-radius: 4px;
+}
+.conv:hover .conv-del { opacity: .6; }
+.conv .conv-del:hover { opacity: 1; background: var(--vscode-toolbar-hoverBackground); }
+.conv-empty { padding: 1rem .6rem; font-size: .8rem; opacity: .5; text-align: center; }
+
+/* ── Main column ─────────────────────────────────────────────────────────── */
+#main { display: flex; flex-direction: column; height: 100vh; min-width: 0; }
+
+#chat-header {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .55rem .9rem;
+  border-bottom: 1px solid var(--vscode-panel-border);
+  flex-shrink: 0;
+}
+.icon-btn {
+  background: transparent; border: none; color: var(--vscode-foreground);
+  cursor: pointer; font-size: 1rem; padding: .25rem .45rem; border-radius: 5px;
+}
+.icon-btn:hover { background: var(--vscode-toolbar-hoverBackground); }
+.title-block { flex: 1; min-width: 0; }
+#chat-title { font-weight: 600; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+
+.scope-control { display: flex; align-items: center; gap: .3rem; }
+.scope-btn {
+  background: transparent;
+  border: 1px solid var(--vscode-panel-border);
+  color: var(--vscode-foreground);
+  padding: .25rem .65rem;
+  font-size: .78rem;
+  cursor: pointer;
+}
+.scope-btn:first-of-type { border-radius: 6px 0 0 6px; }
+.scope-btn:nth-of-type(2) { border-radius: 0 6px 6px 0; border-left: none; }
+.scope-btn.active { background: var(--vscode-button-background); color: var(--vscode-button-foreground); border-color: var(--vscode-button-background); }
+.board-pill {
+  margin-left: .4rem;
+  background: var(--vscode-badge-background);
+  color: var(--vscode-badge-foreground);
+  border: none;
+  border-radius: 999px;
+  padding: .25rem .7rem;
+  font-size: .75rem;
+  cursor: pointer;
+  max-width: 180px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Messages ─────────────────────────────────────────────────────────────── */
+#messages { flex: 1; overflow-y: auto; padding: 1.4rem 0; scroll-behavior: smooth; }
+
+.message-row { padding: .3rem 0; }
+.message {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 1.6rem;
+  display: flex;
+  gap: .85rem;
+  align-items: flex-start;
+}
+.avatar {
+  width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .85rem; font-weight: 700; margin-top: .1rem;
+}
+.avatar.user { background: var(--vscode-button-background); color: var(--vscode-button-foreground); overflow: hidden; }
+.avatar.assistant { background: linear-gradient(135deg, #4d7aff, #22d3ee); color: #fff; overflow: hidden; }
+.avatar-img { width: 100%; height: 100%; display: block; border-radius: inherit; }
+.avatar.user .avatar-img { object-fit: cover; }
+.avatar.assistant .avatar-img { object-fit: contain; padding: 4px; }
+.bubble { flex: 1; min-width: 0; }
+.bubble .role { font-size: .72rem; font-weight: 600; opacity: .55; margin-bottom: .2rem; text-transform: uppercase; letter-spacing: .04em; }
+.bubble .content { line-height: 1.65; word-break: break-word; }
+.bubble .content > *:first-child { margin-top: 0; }
+.bubble .content > *:last-child { margin-bottom: 0; }
+.bubble .content p { margin: .5rem 0; }
+.bubble .content h1, .bubble .content h2, .bubble .content h3, .bubble .content h4 { margin: .9rem 0 .4rem; line-height: 1.3; }
+.bubble .content ul, .bubble .content ol { margin: .5rem 0; padding-left: 1.4rem; }
+.bubble .content li { margin: .2rem 0; }
+.bubble .content a { color: var(--vscode-textLink-foreground); }
+.bubble .content blockquote {
+  border-left: 3px solid var(--vscode-textBlockQuote-border);
+  background: var(--vscode-textBlockQuote-background);
+  margin: .6rem 0; padding: .4rem .8rem; border-radius: 0 4px 4px 0;
+}
+code.inline {
+  background: var(--vscode-textCodeBlock-background, rgba(127,127,127,.18));
+  padding: .1rem .35rem; border-radius: 4px; font-family: var(--vscode-editor-font-family, monospace); font-size: .88em;
+}
+
+/* Code blocks */
+.code-block { margin: .7rem 0; border: 1px solid var(--vscode-panel-border); border-radius: 8px; overflow: hidden; }
+.code-head {
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--vscode-editorWidget-background, rgba(127,127,127,.1));
+  padding: .25rem .6rem; font-size: .72rem;
+}
+.code-lang { opacity: .6; text-transform: uppercase; letter-spacing: .05em; }
+.copy-btn {
+  background: transparent; border: 1px solid var(--vscode-panel-border);
+  color: var(--vscode-foreground); border-radius: 4px; padding: .1rem .5rem;
+  font-size: .72rem; cursor: pointer;
+}
+.copy-btn:hover { background: var(--vscode-toolbar-hoverBackground); }
+.copy-btn.copied { color: var(--vscode-testing-iconPassed, #3fb950); border-color: currentColor; }
+.code-block pre { margin: 0; padding: .7rem .8rem; overflow-x: auto; background: var(--vscode-textCodeBlock-background, rgba(0,0,0,.25)); }
+.code-block code { font-family: var(--vscode-editor-font-family, monospace); font-size: .84rem; line-height: 1.5; }
+
+/* Streaming cursor */
+.bubble.streaming .content::after {
+  content: '▌'; animation: blink .8s step-end infinite; opacity: .7; margin-left: 1px;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Actions badge */
+.actions-badge {
+  max-width: 760px; margin: .2rem auto 0; padding: 0 1.6rem 0 calc(1.6rem + 28px + .85rem);
+}
+.actions-badge .pill {
+  display: inline-block; font-size: .74rem; background: var(--vscode-badge-background);
+  color: var(--vscode-badge-foreground); border-radius: 999px; padding: .15rem .65rem;
+}
+
+/* Error */
+.error-row { max-width: 760px; margin: .4rem auto; padding: 0 1.6rem; }
+.error-row .box {
+  background: var(--vscode-inputValidation-errorBackground, rgba(244,67,54,.15));
+  border: 1px solid var(--vscode-inputValidation-errorBorder, #f44);
+  color: var(--vscode-inputValidation-errorForeground, inherit);
+  border-radius: 6px; padding: .5rem .8rem; font-size: .85rem;
+}
+
+/* Empty state */
+#empty-state {
+  height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 2rem; gap: .3rem;
+}
+#empty-state .logo { width: 72px; height: 72px; object-fit: contain; opacity: .95; }
+#empty-state h1 { font-size: 1.4rem; margin: .3rem 0; }
+#empty-state p { opacity: .6; max-width: 380px; margin: 0 0 1.2rem; }
+.suggestions { display: flex; flex-direction: column; gap: .5rem; width: 100%; max-width: 420px; }
+.suggestion {
+  background: var(--vscode-input-background);
+  border: 1px solid var(--vscode-panel-border);
+  color: var(--vscode-foreground);
+  border-radius: 8px; padding: .6rem .9rem; font-size: .85rem; cursor: pointer; text-align: left;
+}
+.suggestion:hover { background: var(--vscode-list-hoverBackground); border-color: var(--vscode-focusBorder); }
+
+/* ── Composer ─────────────────────────────────────────────────────────────── */
+#composer { flex-shrink: 0; padding: .6rem 1.6rem 1rem; }
+.composer-inner {
+  max-width: 760px; margin: 0 auto;
+  display: flex; align-items: flex-end; gap: .5rem;
+  background: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border, var(--vscode-panel-border));
+  border-radius: 12px; padding: .5rem .5rem .5rem .9rem;
+}
+.composer-inner:focus-within { border-color: var(--vscode-focusBorder); }
+#input {
+  flex: 1; resize: none; border: none; outline: none; background: transparent;
+  color: var(--vscode-input-foreground); font-family: inherit; font-size: .9rem;
+  line-height: 1.5; max-height: 180px; overflow-y: auto; padding: .25rem 0;
+}
+#input::placeholder { opacity: .5; }
+#btn-send {
+  flex-shrink: 0; width: 34px; height: 34px; border-radius: 9px; border: none; cursor: pointer;
+  background: var(--vscode-button-background); color: var(--vscode-button-foreground);
+  display: flex; align-items: center; justify-content: center; font-size: .95rem;
+}
+#btn-send:hover { background: var(--vscode-button-hoverBackground); }
+#btn-send:disabled { opacity: .4; cursor: default; }
+.composer-hint { max-width: 760px; margin: .4rem auto 0; font-size: .7rem; opacity: .45; text-align: center; }
+
+/* Responsive: collapse sidebar automatically when narrow */
+@media (max-width: 620px) {
+  #app { grid-template-columns: 0 1fr; }
+}
