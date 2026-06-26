@@ -7,6 +7,7 @@ import { BoardTreeProvider } from './providers/BoardTreeProvider';
 import { ChatHistoryProvider } from './providers/ChatHistoryProvider';
 import { ChatPanel } from './panels/ChatPanel';
 import { BoardPanel } from './panels/BoardPanel';
+import { AccountView } from './panels/AccountView';
 import { createStatusBar, setBoard, setNoBoard, setUnauthenticated } from './statusBar';
 import { cmdCreateTask, cmdArchiveTask, cmdViewTaskDetail } from './commands/tasks';
 import { cmdSwitchBoard } from './commands/board';
@@ -22,11 +23,13 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   const tasksProvider = new TasksTreeProvider();
   const boardProvider = new BoardTreeProvider();
   const historyProvider = new ChatHistoryProvider(store);
+  const accountView = new AccountView(context.extensionUri);
 
   context.subscriptions.push(
     vscode.window.registerTreeDataProvider('chronos.myTasks', tasksProvider),
     vscode.window.registerTreeDataProvider('chronos.boardTasks', boardProvider),
     vscode.window.registerTreeDataProvider('chronos.chatHistory', historyProvider),
+    vscode.window.registerWebviewViewProvider(AccountView.viewId, accountView),
   );
 
   // ── Restore active board ──────────────────────────────────────────────────────
@@ -43,6 +46,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     const token = await auth.getToken();
     const authed = !!token;
     await vscode.commands.executeCommand('setContext', 'chronos.authenticated', authed);
+    void accountView.refresh();
 
     if (!authed) {
       setUnauthenticated();

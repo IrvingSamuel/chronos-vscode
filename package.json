@@ -2,7 +2,7 @@
   "name": "chronos-ide-utility",
   "displayName": "Chronos IDE Utility",
   "description": "Gerencie tarefas e boards do Chronos diretamente na sua IDE, com Chronos AI integrado.",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "publisher": "ChronosTasks",
   "icon": "media/icon.png",
   "engines": {
@@ -46,6 +46,11 @@
     },
     "views": {
       "chronos": [
+        {
+          "id": "chronos.account",
+          "name": "Conta",
+          "type": "webview"
+        },
         {
           "id": "chronos.chatHistory",
           "name": "Chronos AI",

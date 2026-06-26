@@ -1,0 +1,62 @@
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size, 13px);
+  color: var(--vscode-foreground);
+  padding: .7rem;
+}
+
+.loading { opacity: .55; font-size: .82rem; padding: .6rem 0; }
+
+/* ── Logged-out card ─────────────────────────────────────────────────────── */
+.signin {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: .55rem; padding: .6rem .3rem 1rem;
+}
+.signin img { width: 52px; height: 52px; object-fit: contain; opacity: .95; }
+.signin .title { font-weight: 600; font-size: .92rem; }
+.signin .sub { font-size: .78rem; opacity: .6; line-height: 1.4; }
+
+/* ── Profile ─────────────────────────────────────────────────────────────── */
+.profile { display: flex; align-items: center; gap: .6rem; margin-bottom: .8rem; }
+.avatar {
+  width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #4d7aff, #22d3ee); color: #fff; font-weight: 700; font-size: 1rem;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.who { min-width: 0; flex: 1; }
+.who .name { font-weight: 600; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.who .email { font-size: .75rem; opacity: .6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.plan {
+  display: inline-block; margin-top: .2rem; font-size: .68rem; padding: .05rem .45rem; border-radius: 999px;
+  background: var(--vscode-badge-background); color: var(--vscode-badge-foreground);
+}
+.plan.pro { background: linear-gradient(135deg, #8957e5, #4d7aff); color: #fff; }
+
+/* ── Token usage ─────────────────────────────────────────────────────────── */
+.usage { margin: .6rem 0 .9rem; }
+.usage .label { display: flex; justify-content: space-between; font-size: .74rem; opacity: .75; margin-bottom: .3rem; }
+.bar { height: 7px; border-radius: 999px; background: var(--vscode-input-background, rgba(127,127,127,.25)); overflow: hidden; }
+.bar .fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #4d7aff, #22d3ee); transition: width .3s ease; }
+.bar .fill.warn { background: linear-gradient(90deg, #e3b341, #da3633); }
+.usage .hint { font-size: .68rem; opacity: .5; margin-top: .25rem; }
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+.actions { display: flex; flex-direction: column; gap: .4rem; }
+button {
+  font-family: inherit; font-size: .82rem; border-radius: 6px; padding: .45rem; cursor: pointer; border: none;
+  display: flex; align-items: center; justify-content: center; gap: .4rem; width: 100%;
+}
+button.primary { background: var(--vscode-button-background); color: var(--vscode-button-foreground); }
+button.primary:hover { background: var(--vscode-button-hoverBackground); }
+button.ghost {
+  background: transparent; color: var(--vscode-foreground);
+  border: 1px solid var(--vscode-button-border, var(--vscode-panel-border));
+}
+button.ghost:hover { background: var(--vscode-toolbar-hoverBackground); }
+button.danger { background: transparent; color: var(--vscode-errorForeground, #f14c4c); border: 1px solid currentColor; }
+button.danger:hover { background: rgba(241,76,76,.1); }
+
+.row { display: flex; gap: .4rem; }
+.row button { flex: 1; }

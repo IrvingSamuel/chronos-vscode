@@ -2,6 +2,11 @@
 
 Todas as mudanças notáveis nesta extensão são documentadas aqui.
 
+## [1.1.0]
+
+### Adicionado
+- **Painel de Conta** na barra lateral: login/logout com um clique, foto de perfil (ou iniciais), nome, e-mail, plano e **barra de uso diário de tokens de IA**. Atalhos para abrir o chat e trocar de board.
+
 ## [1.0.2]
 
 ### Corrigido
