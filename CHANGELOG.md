@@ -2,7 +2,13 @@
 
 Todas as mudanças notáveis nesta extensão são documentadas aqui.
 
+## [1.0.2]
+
+### Corrigido
+- Seletor de status no Quadro Kanban com cores corretas (usa as variáveis de tema do VS Code; antes ficava texto branco em fundo branco).
+
 ## [1.0.1]
+
 ### Corrigido
 - Ícone da Activity Bar agora usa a logo oficial em PNG (renderiza corretamente no VS Code e em editores baseados em Open VSX, como o Cursor).
 
