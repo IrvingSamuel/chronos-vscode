@@ -2,7 +2,7 @@
   "name": "chronos-ide-utility",
   "displayName": "Chronos IDE Utility",
   "description": "Gerencie tarefas e boards do Chronos diretamente na sua IDE, com Chronos AI integrado.",
-  "version": "1.1.0",
+  "version": "1.2.1",
   "publisher": "ChronosTasks",
   "icon": "media/icon.png",
   "engines": {
@@ -177,6 +177,12 @@
         "title": "Arquivar Tarefa",
         "category": "Chronos",
         "icon": "$(archive)"
+      },
+      {
+        "command": "chronos.setTaskStatus",
+        "title": "Alterar Status",
+        "category": "Chronos",
+        "icon": "$(arrow-right)"
       }
     ],
     "menus": {
@@ -219,6 +225,11 @@
           "group": "inline@0"
         },
         {
+          "command": "chronos.setTaskStatus",
+          "when": "viewItem == task",
+          "group": "inline@1"
+        },
+        {
           "command": "chronos.archiveTask",
           "when": "viewItem == task",
           "group": "1_actions"
@@ -237,6 +248,14 @@
       "commandPalette": [
         {
           "command": "chronos.openConversation",
+          "when": "false"
+        },
+        {
+          "command": "chronos.setTaskStatus",
+          "when": "false"
+        },
+        {
+          "command": "chronos.viewTaskDetail",
           "when": "false"
         }
       ]

@@ -162,9 +162,11 @@ export async function createPersonalTask(params: {
   title: string;
   description?: string;
   priority?: string;
+  status?: string;
   due_date?: string;
-}): Promise<void> {
-  await callMcp('tasks_create', params);
+}): Promise<Task> {
+  const res = await callMcp<any>('tasks_create', params);
+  return normalizeTask(res, 'personal');
 }
 
 export async function createBoardTask(params: {
@@ -172,9 +174,11 @@ export async function createBoardTask(params: {
   title: string;
   description?: string;
   priority?: string;
+  status?: string;
   due_date?: string;
-}): Promise<void> {
-  await callMcp('board_tasks_create', params);
+}): Promise<Task> {
+  const res = await callMcp<any>('board_tasks_create', params);
+  return normalizeTask(res, 'board');
 }
 
 export async function updateTask(taskId: string, fields: Record<string, unknown>): Promise<void> {
@@ -191,6 +195,20 @@ export async function archiveTask(taskId: string): Promise<void> {
 
 export async function archiveBoardTask(taskId: string, boardId: string): Promise<void> {
   await callMcp('board_tasks_archive', { task_id: taskId, board_id: boardId });
+}
+
+// ─── Checklist (board tasks only) ──────────────────────────────────────────────
+
+export async function addChecklistItem(boardId: string, taskId: string, title: string): Promise<void> {
+  await callMcp('board_tasks_checklist_add', { board_id: boardId, task_id: taskId, title });
+}
+
+export async function toggleChecklistItem(boardId: string, itemId: string): Promise<void> {
+  await callMcp('board_tasks_checklist_toggle', { board_id: boardId, item_id: itemId });
+}
+
+export async function deleteChecklistItem(boardId: string, itemId: string): Promise<void> {
+  await callMcp('board_tasks_checklist_delete', { board_id: boardId, item_id: itemId });
 }
 
 export async function listBoards(): Promise<Board[]> {

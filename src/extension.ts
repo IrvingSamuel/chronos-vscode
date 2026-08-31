@@ -7,9 +7,10 @@ import { BoardTreeProvider } from './providers/BoardTreeProvider';
 import { ChatHistoryProvider } from './providers/ChatHistoryProvider';
 import { ChatPanel } from './panels/ChatPanel';
 import { BoardPanel } from './panels/BoardPanel';
+import { TaskDetailPanel } from './panels/TaskDetailPanel';
 import { AccountView } from './panels/AccountView';
 import { createStatusBar, setBoard, setNoBoard, setUnauthenticated } from './statusBar';
-import { cmdCreateTask, cmdArchiveTask, cmdViewTaskDetail } from './commands/tasks';
+import { cmdArchiveTask, cmdSetTaskStatus } from './commands/tasks';
 import { cmdSwitchBoard } from './commands/board';
 
 export async function activate(context: vscode.ExtensionContext): Promise<void> {
@@ -64,9 +65,13 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 
   await applyAuthState();
 
-  function refreshTasks(): void {
+  // Single sync hub: keeps the sidebar trees, the Kanban panel and the task
+  // detail panel in step after any mutation (from any surface).
+  function refreshAll(): void {
     void tasksProvider.load();
     if (activeBoardId()) void boardProvider.load();
+    BoardPanel.refreshCurrent();
+    TaskDetailPanel.refreshCurrent();
   }
 
   // ── Commands ──────────────────────────────────────────────────────────────────
@@ -81,7 +86,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
       await applyAuthState();
     }),
 
-    vscode.commands.registerCommand('chronos.refreshTasks', () => refreshTasks()),
+    vscode.commands.registerCommand('chronos.refreshTasks', () => refreshAll()),
 
     vscode.commands.registerCommand('chronos.listMyTasks', () => {
       void vscode.commands.executeCommand('chronos.myTasks.focus');
@@ -144,13 +149,26 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     }),
 
     // ── Tasks ──
-    vscode.commands.registerCommand('chronos.createTask', () => cmdCreateTask(refreshTasks)),
+    vscode.commands.registerCommand('chronos.createTask', () => {
+      TaskDetailPanel.createOrShow(context.extensionUri, refreshAll, {
+        create: activeBoardId()
+          ? { scope: 'board', boardId: activeBoardId(), boardName: activeBoardName() }
+          : { scope: 'personal' },
+      });
+    }),
 
-    vscode.commands.registerCommand('chronos.viewTaskDetail', (task: Task) => cmdViewTaskDetail(task, context.extensionUri)),
+    vscode.commands.registerCommand('chronos.viewTaskDetail', (task: Task) => {
+      TaskDetailPanel.createOrShow(context.extensionUri, refreshAll, { task });
+    }),
 
     vscode.commands.registerCommand('chronos.archiveTask', (item: any) => {
       const task: Task | undefined = item?.task ?? item;
-      if (task?.id) cmdArchiveTask(task, refreshTasks);
+      if (task?.id) cmdArchiveTask(task, refreshAll);
+    }),
+
+    vscode.commands.registerCommand('chronos.setTaskStatus', (item: any) => {
+      const task: Task | undefined = item?.task ?? item;
+      if (task?.id) cmdSetTaskStatus(task, refreshAll);
     }),
 
     // ── Board ──
@@ -168,7 +186,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         await vscode.commands.executeCommand('chronos.switchBoard');
       }
       if (activeBoardId()) {
-        BoardPanel.createOrShow(context.extensionUri, activeBoardId(), activeBoardName());
+        BoardPanel.createOrShow(context.extensionUri, activeBoardId(), activeBoardName(), refreshAll);
       }
     }),
   );

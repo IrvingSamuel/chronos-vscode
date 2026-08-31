@@ -2,6 +2,20 @@
 
 Todas as mudanças notáveis nesta extensão são documentadas aqui.
 
+## [1.2.1]
+
+### Corrigido
+- Rolagem do painel de detalhe/edição de tarefa não funcionava quando o conteúdo excedia a altura da janela (o CSS compartilhado do chat fixava `overflow: hidden`).
+
+## [1.2.0]
+
+### Adicionado
+- **CRUD interativo de tarefas no painel** — o painel de detalhe agora é editável: alterar título, descrição (tarefas de quadro), status, prioridade e prazo direto na Webview, com persistência imediata.
+- **Formulário de criação** de tarefas na Webview (pessoal ou de quadro), reutilizando o mesmo painel.
+- **Edição dinâmica de checklist** (tarefas de quadro): adicionar, marcar/desmarcar e remover itens.
+- **Seletores de status em tempo real** no painel e ação **"Alterar Status"** direto no item da barra lateral.
+- **Sincronização** automática entre a barra lateral, o Quadro Kanban e o painel de detalhe após qualquer alteração.
+
 ## [1.1.0]
 
 ### Adicionado

@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import { listBoardTasks, updateBoardTask, Task } from '../api/client';
-import { openTaskDetailPanel } from './TaskDetailPanel';
+import { TaskDetailPanel } from './TaskDetailPanel';
 
 const COLUMNS = [
   { key: 'pending', label: 'Pendente' },
@@ -20,13 +20,15 @@ export class BoardPanel {
   private boardId: string;
   private boardName: string;
   private tasks: Task[] = [];
+  private onChanged: () => void;
 
-  static createOrShow(extensionUri: vscode.Uri, boardId: string, boardName: string): BoardPanel {
+  static createOrShow(extensionUri: vscode.Uri, boardId: string, boardName: string, onChanged: () => void = () => {}): BoardPanel {
     const column = vscode.ViewColumn.Active;
 
     if (BoardPanel.current) {
       BoardPanel.current.boardId = boardId;
       BoardPanel.current.boardName = boardName;
+      BoardPanel.current.onChanged = onChanged;
       BoardPanel.current.panel.title = boardName;
       BoardPanel.current.panel.reveal(column);
       void BoardPanel.current.refresh();
@@ -44,15 +46,16 @@ export class BoardPanel {
       }
     );
 
-    BoardPanel.current = new BoardPanel(panel, extensionUri, boardId, boardName);
+    BoardPanel.current = new BoardPanel(panel, extensionUri, boardId, boardName, onChanged);
     return BoardPanel.current;
   }
 
-  private constructor(panel: vscode.WebviewPanel, extensionUri: vscode.Uri, boardId: string, boardName: string) {
+  private constructor(panel: vscode.WebviewPanel, extensionUri: vscode.Uri, boardId: string, boardName: string, onChanged: () => void) {
     this.panel = panel;
     this.extensionUri = extensionUri;
     this.boardId = boardId;
     this.boardName = boardName;
+    this.onChanged = onChanged;
 
     this.panel.iconPath = vscode.Uri.joinPath(extensionUri, 'media', 'icon.png');
     this.panel.webview.html = this.html();
@@ -68,7 +71,7 @@ export class BoardPanel {
         break;
       case 'openTask': {
         const t = this.tasks.find((x) => x.id === msg.id);
-        if (t) openTaskDetailPanel(t, this.extensionUri);
+        if (t) TaskDetailPanel.createOrShow(this.extensionUri, this.onChanged, { task: t });
         break;
       }
       case 'moveTask':
@@ -77,7 +80,11 @@ export class BoardPanel {
     }
   }
 
-  private async refresh(): Promise<void> {
+  static refreshCurrent(): void {
+    void BoardPanel.current?.refresh();
+  }
+
+  async refresh(): Promise<void> {
     this.post({ command: 'loading' });
     try {
       this.tasks = await listBoardTasks(this.boardId);
@@ -96,6 +103,7 @@ export class BoardPanel {
     this.post({ command: 'render', boardName: this.boardName, columns: COLUMNS, tasks: this.tasks });
     try {
       await updateBoardTask(taskId, this.boardId, { status });
+      this.onChanged(); // sync sidebar tree + detail panel
     } catch (err: unknown) {
       task.status = prev; // rollback
       this.post({ command: 'render', boardName: this.boardName, columns: COLUMNS, tasks: this.tasks });

@@ -1,0 +1,91 @@
+/* Reset the chat.css layout rules (chat.css is linked first only for .md styles):
+   it pins html/body to height:100% + overflow:hidden, which kills scrolling here. */
+html, body { height: auto; overflow: visible; }
+body {
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  color: var(--vscode-foreground);
+  background: var(--vscode-editor-background);
+  padding: 2rem 2.4rem;
+  max-width: 780px;
+  margin: 0 auto;
+  overflow-y: auto;
+}
+
+.state { opacity: .6; padding: 2rem 0; }
+.ref { font-size: .75rem; opacity: .5; letter-spacing: .04em; text-transform: uppercase; }
+
+.task-title-h { font-size: 1.5rem; margin: .2rem 0 1.2rem; }
+.task-title-input {
+  font-size: 1.4rem;
+  font-weight: 600;
+  width: 100%;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--vscode-foreground);
+  border-radius: 6px;
+  padding: .3rem .4rem;
+  margin: .2rem 0 1rem -0.4rem;
+}
+.task-title-input:hover { border-color: var(--vscode-panel-border); }
+.task-title-input:focus { outline: none; border-color: var(--vscode-focusBorder); background: var(--vscode-input-background); }
+
+.meta { display: flex; flex-wrap: wrap; gap: .8rem; margin-bottom: 1.4rem; align-items: center; }
+.pill { display: inline-flex; align-items: center; gap: .4rem; font-size: .78rem; opacity: .85; }
+
+select, input[type="text"], input[type="date"], textarea {
+  font-family: inherit;
+  font-size: .85rem;
+  color: var(--vscode-input-foreground);
+  background: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border, var(--vscode-panel-border));
+  border-radius: 4px;
+  padding: .3rem .5rem;
+}
+select { background: var(--vscode-dropdown-background); color: var(--vscode-dropdown-foreground); }
+textarea { width: 100%; resize: vertical; line-height: 1.5; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--vscode-focusBorder); }
+
+h2.section { font-size: .95rem; text-transform: uppercase; letter-spacing: .05em; opacity: .7; margin: 1.8rem 0 .6rem; }
+.empty { opacity: .5; font-size: .85rem; font-style: italic; }
+.progress { font-size: .8rem; opacity: .6; font-weight: normal; margin-left: .5rem; }
+.summary-box { background: var(--vscode-textBlockQuote-background); border-left: 3px solid var(--vscode-textBlockQuote-border); padding: .2rem 1rem; border-radius: 0 4px 4px 0; }
+
+/* Form (create mode) */
+.form { display: flex; flex-direction: column; gap: 1rem; }
+.form .row { display: flex; gap: 1rem; flex-wrap: wrap; }
+.fld { display: flex; flex-direction: column; gap: .35rem; flex: 1; min-width: 140px; }
+.fld-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; opacity: .6; }
+.actions, .actions-inline { margin-top: .3rem; }
+
+button.primary {
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border: none; border-radius: 4px; padding: .5rem 1.1rem; cursor: pointer; font-size: .85rem;
+}
+button.primary:hover { background: var(--vscode-button-hoverBackground); }
+button.ghost {
+  background: transparent; color: var(--vscode-foreground); opacity: .8;
+  border: 1px solid var(--vscode-panel-border); border-radius: 4px; padding: .35rem .7rem; cursor: pointer; font-size: .82rem;
+}
+button.ghost:hover { opacity: 1; background: var(--vscode-list-hoverBackground); }
+
+/* Description edit */
+.desc-edit { min-height: 5rem; }
+
+/* Checklist */
+ul.checklist { list-style: none; padding: 0; margin: 0; }
+ul.checklist li { display: flex; align-items: center; gap: .55rem; padding: .35rem 0; border-bottom: 1px solid var(--vscode-panel-border); }
+ul.checklist li:last-child { border-bottom: none; }
+.chk-title { flex: 1; }
+.chk-title.done { opacity: .55; text-decoration: line-through; }
+.chk-del { background: transparent; border: none; color: var(--vscode-foreground); opacity: .4; cursor: pointer; font-size: .9rem; }
+.chk-del:hover { opacity: 1; color: var(--vscode-errorForeground); }
+.chk-add { display: flex; gap: .5rem; margin-top: .6rem; }
+.chk-add input { flex: 1; }
+
+/* Comments */
+.comment { padding: .7rem 0; border-bottom: 1px solid var(--vscode-panel-border); }
+.comment:last-child { border-bottom: none; }
+.comment-head { display: flex; gap: .6rem; align-items: baseline; }
+.date { font-size: .75rem; opacity: .5; }
